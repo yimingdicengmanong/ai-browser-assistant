@@ -1,0 +1,56 @@
+/* content.css — 浮动按钮与结果面板样式 */
+
+#aiba-tip {
+  position: fixed;
+  z-index: 2147483647;
+  background: #2f80ed;
+  color: #fff;
+  font: 12px/1 -apple-system, "Microsoft YaHei", sans-serif;
+  padding: 6px 10px;
+  border-radius: 14px;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  user-select: none;
+}
+#aiba-tip:hover {
+  background: #1f6fe0;
+}
+
+#aiba-panel {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 2147483647;
+  width: 380px;
+  max-height: 60vh;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.2);
+  font: 14px/1.7 -apple-system, "Microsoft YaHei", sans-serif;
+  color: #1a2333;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+#aiba-panel .aiba-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  background: #2f80ed;
+  color: #fff;
+  font-weight: 600;
+}
+#aiba-panel .aiba-head button {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+}
+#aiba-panel .aiba-body {
+  padding: 12px 14px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}

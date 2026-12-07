@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:360px;font-family:-apple-system,"Microsoft YaHei",sans-serif;color:#1a2333;font-size:14px}
+header{background:#2f80ed;color:#fff;padding:14px 16px}
+header h1{font-size:16px}
+header p{font-size:12px;opacity:.85;margin-top:2px}
+section{padding:12px 16px}
+.section-title{font-size:12px;color:#8a94a6;margin-bottom:8px;font-weight:600}
+.row{display:flex;gap:8px;margin-bottom:8px}
+input[type=text],input[type=password]{flex:1;padding:8px 10px;border:1px solid #d7dee8;border-radius:6px;font-size:13px;outline:none}
+input:focus{border-color:#2f80ed}
+button{padding:9px 14px;border:none;border-radius:6px;background:#2f80ed;color:#fff;cursor:pointer;font-size:13px;white-space:nowrap}
+button:disabled{opacity:.5;cursor:not-allowed}
+button.secondary{background:#eef2f7;color:#333}
+#settings{display:none;background:#f7f9fc;border-radius:8px;padding:10px}
+#settings .field{margin-bottom:8px}
+#settings label{display:block;font-size:12px;color:#4a5568;margin-bottom:3px}
+#result{display:none;background:#fff;border:1px solid #e8ecf1;border-radius:8px;padding:10px 12px;max-height:240px;overflow-y:auto;white-space:pre-wrap;line-height:1.7}
+.hint{font-size:12px;color:#98a2b3;margin-top:6px}
+</style>
+</head>
+<body>
+<header>
+  <h1>🤖 AI 浏览器助手</h1>
+  <p>页面总结 · 划词翻译 · 信息提取</p>
+</header>
+
+<section>
+  <div class="section-title">快捷操作</div>
+  <div class="row">
+    <button id="summarize">📝 总结本页</button>
+    <button id="toggleSettings" class="secondary">⚙️ 设置</button>
+  </div>
+  <div class="row">
+    <input type="text" id="instruction" placeholder="例如：列出所有商品名和价格" />
+    <button id="extract">📊 提取</button>
+  </div>
+  <div class="hint">💡 也可选中网页任意文字，点击浮现的「🤖 AI」按钮翻译/解释</div>
+</section>
+
+<section id="settings">
+  <div class="section-title">API 设置</div>
+  <div class="field">
+    <label>API Key</label>
+    <input type="password" id="apiKey" placeholder="sk-xxx（DeepSeek）" />
+  </div>
+  <div class="field">
+    <label>Base URL（可选）</label>
+    <input type="text" id="baseUrl" placeholder="https://api.deepseek.com" />
+  </div>
+  <div class="field">
+    <label>模型（可选）</label>
+    <input type="text" id="model" placeholder="deepseek-chat" />
+  </div>
+  <div class="row">
+    <button id="save">💾 保存</button>
+  </div>
+  <div class="hint">Key 仅保存在本地浏览器（chrome.storage），不会上传</div>
+</section>
+
+<section>
+  <div id="result"></div>
+</section>
+
+<script src="popup.js"></script>
+</body>
+</html>

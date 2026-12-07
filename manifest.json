@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "AI 浏览器助手",
+  "version": "1.0.0",
+  "description": "AI 驱动的浏览器自动化助手：一键总结、划词翻译/解释、自然语言信息提取（支持 DeepSeek 等 OpenAI 兼容模型）",
+  "permissions": ["contextMenus", "activeTab", "storage", "scripting"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "AI 浏览器助手"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}

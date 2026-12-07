@@ -1,5 +1,7 @@
 # 🤖 AI 浏览器助手（Chrome 扩展）
 
+![CI](https://github.com/yimingdicengmanong/ai-browser-assistant/actions/workflows/ci.yml/badge.svg)
+
 AI 驱动的浏览器自动化助手，一个 Chrome 扩展搞定「页面总结、划词翻译/解释、信息提取」。
 纯前端实现（Manifest V3 + 原生 JS），接入 DeepSeek 等任意 OpenAI 兼容模型。
 

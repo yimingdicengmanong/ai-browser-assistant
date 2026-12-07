@@ -41,14 +41,19 @@ function showTip(x, y, text) {
   hideTip();
   tip = document.createElement("div");
   tip.id = "aiba-tip";
-  tip.innerHTML = "🤖 AI";
+  tip.innerHTML =
+    '<span class="aiba-btn" data-mode="explain">💡解释</span>' +
+    '<span class="aiba-btn" data-mode="translate">🌐翻译</span>' +
+    '<span class="aiba-btn" data-mode="rewrite">✍️改写</span>';
   tip.style.left = x + "px";
   tip.style.top = y + "px";
   document.body.appendChild(tip);
   tip.addEventListener("mousedown", (e) => {
+    const btn = e.target.closest(".aiba-btn");
+    if (!btn) return;
     e.preventDefault();
     e.stopPropagation();
-    ask(text, "explain");
+    ask(text, btn.dataset.mode);
   });
 }
 
